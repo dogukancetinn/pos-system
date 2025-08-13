@@ -1,0 +1,36 @@
+{
+  "api": {
+    "base_url": "http://localhost/api",
+    "callback_endpoint": "/bridge/callback",
+    "heartbeat_endpoint": "/bridge/heartbeat",
+    "timeout": 30000
+  },
+  "security": {
+    "secret_key": "your-bridge-secret-key-change-this-in-production",
+    "algorithm": "sha256",
+    "time_window": 300
+  },
+  "terminal": {
+    "id": 1,
+    "type": "mock",
+    "connection": {
+      "type": "serial",
+      "port": "COM1",
+      "baud_rate": 9600,
+      "data_bits": 8,
+      "parity": "none",
+      "stop_bits": 1
+    },
+    "mock_responses": {
+      "default_success_rate": 0.9,
+      "custom_responses": {}
+    }
+  },
+  "bridge": {
+    "port": 3001,
+    "heartbeat_frequency": 30000,
+    "payment_timeout": 120,
+    "max_missed_heartbeats": 3,
+    "terminal_id": 1
+  }
+}
